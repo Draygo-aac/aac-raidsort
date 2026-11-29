@@ -48,7 +48,7 @@ local raid_mgr_addon = {
   name = "Raid Sort",
   author = "Delarme",
   desc = "Sorts the raid",
-  version = "1.3"
+  version = "1.3.1"
 }
 local raidmanager
 
@@ -128,9 +128,9 @@ local function GetDefaults()
   return filters
 end
 
-local SAVEFILEFILTERS = "raidsort\\data\\filters.lua"
-local _SETTINGSFILE = "raidsort\\data\\settings.lua"
-local _CACHEFILE = "raidsort\\data\\cache.lua"
+local SAVEFILEFILTERS = "raidsort\\.data\\filters.lua"
+local _SETTINGSFILE = "raidsort\\.data\\settings.lua"
+local _CACHEFILE = "raidsort\\.data\\cache.lua"
 
 local function LoadFilters()
   return api.File:Read(SAVEFILEFILTERS)
@@ -515,9 +515,7 @@ local function DoUpdate(dt)
   if counter >= 60 then
     DebugPrint("Update Tick: aq: " .. tostring(sortsettings.autoquery) .. " as: " .. tostring(sortsettings.autosort))
     counter = 0
-    if sortsettings.autoquery then
-      --upvalue?
-    end
+
     if api.Team:IsPartyTeam() then
       updaterunning = false
       return
@@ -609,7 +607,7 @@ local function Load()
   if CreateTooltip == nil or api._Addons.AdvStats.GetData == nil then
     api.Log:Err("Addon prerequisites not properly installed, please install the latest version of the Addon Library and Raid Stats")
   end
-  --api.On("UPDATE", OnUpdate)
+
   updatehelper:SetHandler("OnUpdate", OnUpdate)
 end
 
